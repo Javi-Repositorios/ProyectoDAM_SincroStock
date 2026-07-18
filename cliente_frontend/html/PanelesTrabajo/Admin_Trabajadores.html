@@ -13,7 +13,7 @@
     <ul>
         <li onclick="location.href='Direccion.html'" > Inicio</li>
         <li onclick="location.href='Admin_Trabajadores.html'" >Trabajadores</li>
-        <li onclick="location.href='Admin_Articulos.html'" >Productos</li>
+        <li onclick="location.href='Admin_Articulos.html'" >Artículos</li>
         <li onclick="location.href='Admin_Clientes.html'" >Clientes</li>
         
     </ul>
@@ -28,19 +28,22 @@
         <form class="form">
 		    <input type="hidden" id="usuario-id"> 
 		    
-	
+				<div class ="conjunto">
 		        <label>Username:</label>
 		        <input type="text" id="username" placeholder="Username" required>
-		  
+		  		</div>
+				<div class ="conjunto">
 		        <label>Nombre:</label>
 		        <input type="text" id="nombre-real" placeholder="Nombre">
-		
+				</div>
+				<div class ="conjunto">
 		        <label>Apellidos:</label>
 		        <input type="text" id="apellidos" placeholder="Apellidos">
-		
+				</div>
+				<div class ="conjunto">
 		        <label>Contraseña:</label>
 		        <input type="password" id="password" placeholder="Password">
-		  
+				</div>
 		
 		    <div>
 		        <label> Roles:</label>
@@ -50,7 +53,7 @@
 		    </div>
 		   
 		    <button type="submit" class="btn btn-add" id="btn-submit" >Guardar Trabajador</button>
-		    <button type="button" class="btn" id="btn-cancelar" onclick="resetForm()">Cancelar</button>
+		    <button type="button" class="btn" id="btn-cancelar" style="display:none" onclick="resetForm()">Cancelar</button>	
 		</form>
 		
         <table>
