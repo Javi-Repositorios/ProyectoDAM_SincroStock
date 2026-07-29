@@ -1,28 +1,32 @@
-const token = localStorage.getItem('token');
-const urlBase = "http://localhost/api/articulos";
+const urlBase = "/api/articulos"; // Usar ruta relativa para evitar bloqueos por CORS/Nginx
 
-if (!token) {
-    location.href = '/index.html';
+// Función auxiliar para obtener el token en tiempo real
+function getToken() {
+    const t = localStorage.getItem('token');
+    if (!t) {
+        location.href = '/index.html';
+    }
+    return t;
 }
 
 // 1. CARGAR ARTÍCULOS
 async function cargarArticulos() {
     try {
         const res = await fetch(urlBase, {
-            headers: { 'Authorization': 'Bearer ' + token }
+            headers: { 'Authorization': 'Bearer ' + getToken() }
         });
         
-        if (res.status === 401) logout();
+        if (res.status === 401 || res.status === 403) {
+            logout();
+            return;
+        }
         
         const articulos = await res.json();
         const tabla = document.getElementById('tabla-articulos');
         
-        // Limpiamos la tabla antes de empezar el bucle
         let htmlFinal = "";
 
-        // Usamos un bucle for...of para recorrer la lista
         for (const art of articulos) {
-            // Escapamos el nombre por si tiene comillas simples que rompan el onclick
             const nombreEscapado = art.nombre.replace(/'/g, "\\'");
 
             htmlFinal += `
@@ -38,7 +42,6 @@ async function cargarArticulos() {
                 </tr>`;
         }
 
-        // Inyectamos todo el HTML generado de una sola vez
         tabla.innerHTML = htmlFinal;
 
     } catch (e) { 
@@ -48,49 +51,43 @@ async function cargarArticulos() {
 }
 
 // 2. GUARDAR O ACTUALIZAR
-const formulario = document.getElementById('form-articulo');
-if (formulario) {
-    formulario.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const id = document.getElementById('articulo-id').value;
-        
-        // El objeto debe tener los nombres EXACTOS de tu clase Java Articulo.java
-        const articuloData = {
-            nombre: document.getElementById('nombre').value,
-            precio: parseFloat(document.getElementById('precio').value),
-            stock_disponible: parseInt(document.getElementById('stock').value)
-        };
+async function guardarArticulo() {
+    const id = document.getElementById('articulo-id').value;
+    
+    const articuloData = {
+        nombre: document.getElementById('nombre').value,
+        precio: parseFloat(document.getElementById('precio').value),
+        stock_disponible: parseInt(document.getElementById('stock').value)
+    };
 
-		if (id) {
-		   
-		    articuloData.id_articulo = parseInt(id); 
-		}
+    if (id) {
+        articuloData.id_articulo = parseInt(id); 
+    }
 
-        const metodo = id ? 'PUT' : 'POST';
-        const url = id ? `${urlBase}/${id}` : urlBase;
+    const metodo = id ? 'PUT' : 'POST';
+    const url = id ? `${urlBase}/${id}` : urlBase;
 
-        try {
-            const res = await fetch(url, {
-                method: metodo,
-                headers: { 
-                    'Authorization': 'Bearer ' + token,
-                    'Content-Type': 'application/json' 
-                },
-                body: JSON.stringify(articuloData)
-            });
+    try {
+        const res = await fetch(url, {
+            method: metodo,
+            headers: { 
+                'Authorization': 'Bearer ' + getToken(),
+                'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify(articuloData)
+        });
 
-            if (res.ok) {
-                alert(id ? "Artículo actualizado" : "Artículo creado");
-                resetForm();
-                cargarArticulos();
-            } else {
-                alert("Error al guardar: " + res.status);
-            }
-        } catch (error) {
-            alert("Error de conexión");
+        if (res.ok) {
+            alert(id ? "Artículo actualizado" : "Artículo creado");
+            resetForm();
+            cargarArticulos();
+        } else {
+            alert("Error al guardar: HTTP " + res.status);
         }
-    });
+    } catch (error) {
+        console.error(error);
+        alert("Error de conexión");
+    }
 }
 
 // 3. BORRAR
@@ -99,10 +96,16 @@ async function borrarArticulo(id) {
     try {
         const res = await fetch(`${urlBase}/${id}`, {
             method: 'DELETE',
-            headers: { 'Authorization': 'Bearer ' + token }
+            headers: { 'Authorization': 'Bearer ' + getToken() }
         });
-        if (res.ok) cargarArticulos();
-    } catch (e) { console.error(e); }
+        if (res.ok) {
+            cargarArticulos();
+        } else {
+            alert("Error al eliminar: HTTP " + res.status);
+        }
+    } catch (e) { 
+        console.error(e); 
+    }
 }
 
 // 4. UTILIDADES
@@ -122,11 +125,12 @@ function resetForm() {
     document.getElementById('btn-cancelar').style.display = "none";
 }
 
-
-
 function logout() {
     localStorage.clear();
     location.href = '/index.html';
 }
 
-document.addEventListener('DOMContentLoaded', cargarArticulos);
+document.addEventListener('DOMContentLoaded', () => {
+    getToken();
+    cargarArticulos();
+});

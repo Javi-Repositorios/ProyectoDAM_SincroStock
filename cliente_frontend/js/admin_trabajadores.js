@@ -71,61 +71,57 @@ async function cargarRolesCheckboxes() {
 }
 
 // 4. CREAR O EDITAR (SUBMIT)
-const formulario = document.getElementById('form-usuario');
-if (formulario) {
-    formulario.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const usernameOriginal = document.getElementById('usuario-id').value;
-        const checksMarcados = document.querySelectorAll('input[name="roles-check"]:checked');
-        const listaRoles = Array.from(checksMarcados).map(cb => ({ rol: cb.value }));
 
-        const usuarioData = {
-            username: document.getElementById('username').value.trim(),
-            nombre: document.getElementById('nombre-real').value.trim(),
-            apellidos: document.getElementById('apellidos').value.trim(), 
-            password: document.getElementById('password').value,
-            roles: listaRoles
-        };
+// 4. CREAR O EDITAR (SUBMIT)
+async function guardarTrabajador(clienteData) {
+    const usernameOriginal = document.getElementById('usuario-id').value;
+    const checksMarcados = document.querySelectorAll('input[name="roles-check"]:checked');
+    const listaRoles = Array.from(checksMarcados).map(cb => ({ rol: cb.value }));
 
-        // --- LOGS  ---
-        console.log("--- DATOS A ENVIAR ---");
-        console.log("Objeto JS:", usuarioData);
-        console.log("JSON String:", JSON.stringify(usuarioData));
-        console.log("URL Destino:", usernameOriginal ? `${urlBase}/${usernameOriginal}` : urlBase);
-        console.log("Token usado:", token ? "Token presente" : "¡TOKEN FALTA!");
-        // ------------------------------
+    const usuarioData = {
+        username: document.getElementById('username').value.trim(),
+        nombre: document.getElementById('nombre-real').value.trim(),
+        apellidos: document.getElementById('apellidos').value.trim(), 
+        password: document.getElementById('password').value,
+        roles: listaRoles
+    };
 
-        const esEdicion = usernameOriginal !== "";
-        const metodo = esEdicion ? 'PUT' : 'POST';
-        const url = esEdicion ? `${urlBase}/${usernameOriginal}` : urlBase;
+    // --- LOGS ---
+    console.log("--- DATOS A ENVIAR ---");
+    console.log("Objeto JS:", usuarioData);
+    console.log("JSON String:", JSON.stringify(usuarioData));
+    console.log("URL Destino:", usernameOriginal ? `${urlBase}/${usernameOriginal}` : urlBase);
+    console.log("Token usado:", token ? "Token presente" : "¡TOKEN FALTA!");
 
-        try {
-            const res = await fetch(url, {
-                method: metodo,
-                headers: { 
-                    'Authorization': 'Bearer ' + token,
-                    'Content-Type': 'application/json' 
-                },
-                body: JSON.stringify(usuarioData)
-            });
+    const esEdicion = usernameOriginal !== "";
+    const metodo = esEdicion ? 'PUT' : 'POST';
+    const url = esEdicion ? `${urlBase}/${usernameOriginal}` : urlBase;
 
-            console.log("Respuesta del servidor - Status:", res.status);
+    try {
+        const res = await fetch(url, {
+            method: metodo,
+            headers: { 
+                'Authorization': 'Bearer ' + token,
+                'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify(usuarioData)
+        });
 
-            if (res.ok) {
-                alert(esEdicion ? "Actualizado correctamente" : "Creado correctamente");
-                resetForm();
-                cargarUsuarios();
-            } else {
-                const errorTexto = await res.text();
-                console.error("Error del servidor:", errorTexto);
-                alert("Error: " + res.status);
-            }
-        } catch (e) {
-            console.error("Error de red:", e);
-            alert("Error de conexión");
+        console.log("Respuesta del servidor - Status:", res.status);
+
+        if (res.ok) {
+            alert(esEdicion ? "Actualizado correctamente" : "Creado correctamente");
+            resetForm();
+            cargarUsuarios();
+        } else {
+            const errorTexto = await res.text();
+            console.error("Error del servidor:", errorTexto);
+            alert("Error: " + res.status);
         }
-    });
+    } catch (e) {
+        console.error("Error de red:", e);
+        alert("Error de conexión");
+    }
 }
 
 // 5. BORRAR
@@ -151,7 +147,7 @@ function prepararEdicion(username, nombre, apellidos, rolesString) {
     document.getElementById('username').disabled = true;
     document.getElementById('nombre-real').value = nombre;
     document.getElementById('apellidos').value = apellidos; 
-    document.getElementById('password').placeholder = "Vacío para no cambiar";
+    document.getElementById('password').placeholder = "Password";
 
     const listaRolesActuales = rolesString.split(', '); 
     document.querySelectorAll('input[name="roles-check"]').forEach(cb => {
@@ -164,6 +160,8 @@ function prepararEdicion(username, nombre, apellidos, rolesString) {
 
 // 7. RESET
 function resetForm() {
+	const formulario = document.querySelector('form');
+	
     if (formulario) formulario.reset();
     document.getElementById('usuario-id').value = "";
     document.getElementById('username').disabled = false;

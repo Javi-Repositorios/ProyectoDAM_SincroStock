@@ -1,3 +1,6 @@
+
+const token = localStorage.getItem('token');
+
 document.addEventListener("DOMContentLoaded", () => {
     cargarArticuloTop();
     cargarVendedorTop();
@@ -11,7 +14,9 @@ async function cargarArticuloTop()
 {
     try 
 	{
-        const response = await fetch('/api/articulos/mas-vendido');
+        const response = await fetch('/api/articulos/mas-vendido', {
+			headers: { 'Authorization': 'Bearer ' + token }
+		});
         if (response.ok) 
 		{
             const art = await response.json();
@@ -29,7 +34,9 @@ async function cargarArticuloTop()
 async function cargarVendedorTop() {
     try 
 	{
-        const response = await fetch('/api/trabajadores/mejor-vendedor');
+        const response = await fetch('/api/trabajadores/mejor-vendedor'		, {
+					headers: { 'Authorization': 'Bearer ' + token }
+				});
         if (response.ok) 
 		{
             const vend = await response.json();
@@ -47,7 +54,9 @@ async function cargarVendedorTop() {
 async function cargarHistorialPedidos() {
     try 
 	{
-        const response = await fetch('/api/pedidos'); 
+        const response = await fetch('/api/pedidos'		, {
+					headers: { 'Authorization': 'Bearer ' + token }
+				}); 
         todosLosPedidos = await response.json();
         cargarTabla(todosLosPedidos);
     }
@@ -124,7 +133,9 @@ async function toggleAcordeon(id) {
 	//PEDIR LINEAS
     try 
 	{
-        const response = await fetch(`/api/pedidos/${id}/lineas`);
+        const response = await fetch(`/api/pedidos/${id}/lineas`		, {
+					headers: { 'Authorization': 'Bearer ' + token }
+				});
         if (!response.ok) throw new Error("Error detalle");
         const lineas = await response.json();
 

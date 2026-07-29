@@ -1,8 +1,5 @@
 
-//LISTENER ENVIO FORMULARIO LOGIN
-document.getElementById('btn-login').addEventListener('click', async (e) => {
- 
-    e.preventDefault();
+async function login() {
 
 	//RESCATAR DATOS
     const usuario = document.getElementById('userInput').value;
@@ -66,4 +63,4 @@ document.getElementById('btn-login').addEventListener('click', async (e) => {
         console.error("Error en la conexión:", error);
         alert("Error crítico: No se pudo conectar con el servidor.");
     }
-});
+}

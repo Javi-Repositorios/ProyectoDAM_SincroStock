@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Gestión de Trbajadores - Sincrostock</title>
+    <title>Gestión de Trabajadores - Sincrostock</title>
     <link rel="stylesheet" href="/css/estilo_base.css">
 </head>
 <body>
@@ -30,19 +30,19 @@
 		    
 				<div class ="conjunto">
 		        <label>Username:</label>
-		        <input type="text" id="username" placeholder="Username" required>
+		        <input type="text" id="username" placeholder="Username" value="">
 		  		</div>
 				<div class ="conjunto">
 		        <label>Nombre:</label>
-		        <input type="text" id="nombre-real" placeholder="Nombre">
+		        <input type="text" id="nombre-real" placeholder="Nombre" value="">
 				</div>
 				<div class ="conjunto">
 		        <label>Apellidos:</label>
-		        <input type="text" id="apellidos" placeholder="Apellidos">
+		        <input type="text" id="apellidos" placeholder="Apellidos" value="">
 				</div>
 				<div class ="conjunto">
 		        <label>Contraseña:</label>
-		        <input type="password" id="password" placeholder="Password">
+		        <input type="password" id="password" placeholder="Password" value="">
 				</div>
 		
 		    <div>
@@ -52,7 +52,7 @@
 		        </div>
 		    </div>
 		   
-		    <button type="submit" class="btn btn-add" id="btn-submit" >Guardar Trabajador</button>
+		    <button type="button" class="btn btn-add" id="btn-submit" onClick="guardarTrabajador()">Guardar Trabajador</button>
 		    <button type="button" class="btn" id="btn-cancelar" style="display:none" onclick="resetForm()">Cancelar</button>	
 		</form>
 		
