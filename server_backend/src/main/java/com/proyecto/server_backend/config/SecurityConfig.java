@@ -1,6 +1,6 @@
 package com.proyecto.server_backend.config;
 
-
+import org.springframework.http.HttpMethod;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -49,10 +49,10 @@ public class SecurityConfig {
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth -> auth
         	    // 0. Permitir siempre preflight CORS (método OPTIONS)
-        	    .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
+        	    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
         	    // 1. Endpoints públicos explícitos
-        	    .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/trabajadores/login").permitAll()
+        	    .requestMatchers(HttpMethod.POST, "/api/trabajadores/login").permitAll()
         	    .requestMatchers("/public/**", "/error").permitAll()
 
         	    // 2. Rutas del DIRECTOR (ahora /api/trabajadores/** no atrapará el login POST)
