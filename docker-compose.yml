@@ -20,7 +20,8 @@ services:
     # IMPORTANTE: Ya no exponemos el 8080 al exterior, solo Nginx lo verá internamente
     # ports:
     #   - "8080:8080"
-    environment:
+    environment:   # Inyección de la variable para el cors.allowed-origins del application.properties
+      - CORS_ALLOWED_ORIGINS=https://sincrostock.xrjam.com		
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/sincrostock
       - SPRING_DATASOURCE_USERNAME=admin
       - SPRING_DATASOURCE_PASSWORD=1234

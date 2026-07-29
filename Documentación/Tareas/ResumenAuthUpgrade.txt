@@ -1,0 +1,19 @@
+
+
+Se pretende aumentar el nivel de seguridad aplciando las restricciones del diseño.
+
+Se cambia el SecurityFilterChain con nuevas rutas de api.
+Se crea un Bean especializado para la configuracion CORS
+
+Se introducen variables de entorno para distinguir la prueba local del despliegue en CDCI, en properties y en el pom de docker.
+Se introducen estas variables como bean inyectado en la configuracionCORS .
+
+Se corrijen errores en direccion.js ya que las estadisticas del director no enviaban el token, y dado el bajo nivel de seguridad
+no se habia detectado.
+
+
+
+TODO:
+Corregir los submit prevent default por funciones llamadas OnClick.
+
+xq no funciona crear ni actualizar.
