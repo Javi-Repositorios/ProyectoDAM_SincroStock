@@ -48,33 +48,26 @@ public class SecurityConfig {
         .cors(cors -> cors.configurationSource(corsConfigurationSource()))
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth -> auth
-        	    // 1. Endpoints públicos: El login y una posible ruta de archivos estaticos: Imagenes.
-        	    .requestMatchers("/api/trabajadores/login", "/public/**","/error" ).permitAll()
+        	    // 0. Permitir siempre preflight CORS (método OPTIONS)
+        	    .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
 
-        	    // 2. Rutas exclusivas para el rol DIRECTOR
+        	    // 1. Endpoints públicos explícitos
+        	    .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/trabajadores/login").permitAll()
+        	    .requestMatchers("/public/**", "/error").permitAll()
+
+        	    // 2. Rutas del DIRECTOR (ahora /api/trabajadores/** no atrapará el login POST)
         	    .requestMatchers(
         	        "/api/trabajadores/**", 
-        	        "/api/trabajadores/mejor-vendedor/**", 
         	        "/api/articulos/**",
-        	        "/api/articulos/mas-vendido/**",
         	        "/api/clientes/**"
         	    ).hasRole("DIRECTOR")
 
-        	    // 3. Rutas exclusivas para el rol VENDEDOR
-        	    .requestMatchers(
-        	        "/api/pedidos/**"
-        	    ).hasRole("VENDEDOR")
+        	    // 3. Rutas del VENDEDOR
+        	    .requestMatchers("/api/pedidos/**").hasRole("VENDEDOR")
 
-        	    // 4. Rutas compartidas: DEMOSTRACION SIN USO
-        	    .requestMatchers(
-        	         "/api/pedidos/"
-        	       ).hasAnyRole("DIRECTOR", "VENDEDOR")
-
-        	  
-        	    
-        	    // 5. Resto de peticiones requieren únicamente autenticación
+        	    // 4. Resto de peticiones autenticadas
         	    .anyRequest().authenticated()
-        		);
+        	);
         
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         
