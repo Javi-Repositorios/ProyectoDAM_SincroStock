@@ -26,7 +26,7 @@ async function cargarArticuloTop()
 	catch (error) 
 	{
         console.error("Error cargando producto top:", error);
-        document.getElementById('txt-producto-top').innerText = "Error";
+        document.getElementById('txt-articulo-top').innerText = "Error";
     }
 }
 

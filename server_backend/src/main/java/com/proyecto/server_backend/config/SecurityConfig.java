@@ -39,10 +39,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())
+            // Activar CORS utilizando la fuente configurada arriba
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // Permitir explícitamente el preflight de CORS (peticiones OPTIONS)
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/trabajadores/login").permitAll()
                 .requestMatchers("/public/**", "/error").permitAll()
@@ -51,7 +53,7 @@ public class SecurityConfig {
                     "/api/articulos/**",
                     "/api/clientes/**"
                 ).hasRole("DIRECTOR")
-                .requestMatchers("/api/pedidos/**").hasRole("VENDEDOR")
+                .requestMatchers("/api/pedidos/**").hasAnyRole("DIRECTOR", "VENDEDOR")
                 .anyRequest().authenticated()
             );
 
@@ -62,24 +64,24 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration config = new CorsConfiguration();
-
-        // Asignación de orígenes parseados
-        config.setAllowedOrigins(allowedOrigins);
+        CorsConfiguration configuration = new CorsConfiguration();
         
-        // Permitir todos los métodos HTTP estándar
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"));
+        // Permitir cualquier origen mediante patrones compatibles con credenciales
+        configuration.setAllowedOriginPatterns(List.of("*"));
         
-        // Permitir todas las cabeceras entrantes para evitar rechazos en el preflight
-        config.setAllowedHeaders(List.of("*"));
+        // Métodos HTTP permitidos
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));
         
-        // Exponer la cabecera Authorization al frontend
-        config.setExposedHeaders(List.of("Authorization"));
+        // Cabeceras permitidas en las peticiones
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With", "Accept", "Origin"));
         
-        config.setAllowCredentials(true);
+        // Cabeceras expuestas en la respuesta
+        configuration.setExposedHeaders(List.of("Authorization"));
+        
+        configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 }

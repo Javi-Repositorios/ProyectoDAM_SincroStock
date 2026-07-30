@@ -87,6 +87,7 @@ public class ArticuloControlador {
 	@GetMapping("/mas-vendido")
     public ResponseEntity<Articulo> getProductoTop() 
 	{
+		System.out.println(servicioPedidos.obtenerProductoMasVendido());
         return ResponseEntity.ok(servicioPedidos.obtenerProductoMasVendido());
     }
 

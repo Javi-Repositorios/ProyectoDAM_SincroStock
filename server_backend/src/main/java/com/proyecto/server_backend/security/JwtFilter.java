@@ -31,6 +31,13 @@ public class JwtFilter extends OncePerRequestFilter {
     private JwtUtils jwtUtils;
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        // Omite el filtro por completo si la petición es POST a /api/trabajadores/login
+        return "POST".equalsIgnoreCase(request.getMethod()) 
+            && "/api/trabajadores/login".equals(request.getRequestURI());
+    }
+    
+    @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 

@@ -23,23 +23,22 @@ public class LineasPedido {
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "linea_id")
     private int id_linea;
-    
-    private int cantidad;
-    @Column(name="precio_venta")
-    private float precioVenta;
-    
-    @ManyToOne
-    @JoinColumn(name = "articulo_id")
-    private Articulo articulo; 
-    
-	
-	@ManyToOne
-    @JoinColumn(name = "pedido_id")
-	@JsonIgnoreProperties("lineas")
-    private Pedido pedido;
-	
 
+    private int cantidad;
+
+    @Column(name = "precio_venta")
+    private float precioVenta;
+
+    @ManyToOne
+    @JoinColumn(name = "ref_articulo")
+    private Articulo articulo;
+
+    @ManyToOne
+    @JoinColumn(name = "ref_pedido")
+    @JsonIgnoreProperties("lineas")
+    private Pedido pedido;
 	
 
 	public LineasPedido() {}

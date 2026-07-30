@@ -28,8 +28,10 @@ public class Pedido {
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "pedido_id")
     private Long id;
 
+	@Column(name = "importe_total")
 	private Double total = 0.0;
 	
 	@Column(name = "fecha_pedido")
