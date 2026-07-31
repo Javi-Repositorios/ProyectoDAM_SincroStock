@@ -18,7 +18,7 @@ services:
     container_name: server_sincrostock
     working_dir: /app
     ports:
-      - "8081:8080"
+      - "8082:8080"
     volumes:
       - ./server_backend:/app
     environment:
@@ -35,7 +35,7 @@ services:
     image: nginx:alpine
     container_name: cliente_sincrostock
     ports:
-      - "80:80"
+      - "8081:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./cliente_frontend:/usr/share/nginx/html:ro
