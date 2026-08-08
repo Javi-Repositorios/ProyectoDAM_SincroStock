@@ -1,5 +1,5 @@
 
-	const urlBase = "http://localhost/api";
+	const urlBase = "/api/pedidos";
     // 1. Recuperamos con la misma llave que el login
     const token = localStorage.getItem('token');
     const vendedor = localStorage.getItem('usuario'); 
@@ -22,7 +22,7 @@
 async function cargarPedidos() {
     if (!vendedor) return;
 
-    let url = `${urlBase}/pedidos/vendedor/${vendedor}`; 
+    let url = `${urlBase}/vendedor/${vendedor}`; 
     
     try {
         const res = await fetch(url, {

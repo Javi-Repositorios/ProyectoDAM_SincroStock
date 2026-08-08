@@ -1,7 +1,7 @@
 // Leer el token
     const token = localStorage.getItem('token');
-	const urlBase = "http://localhost/api/articulos";
-	const urlClientes = "http://localhost/api/clientes";
+	const urlBase = "/api/articulos";
+	const urlClientes = "/api/clientes";
 
 
 //SEGURIDAD: El Portero
@@ -70,7 +70,7 @@
 		};
 	    //ENVIO AL SERVIDOR
 	    try {
-	        const res = await fetch("http://localhost/api/pedidos/guardar", {
+	        const res = await fetch("/api/pedidos/guardar", {
 	            method: 'POST',
 	            headers: {
 	                'Authorization': 'Bearer ' + token,

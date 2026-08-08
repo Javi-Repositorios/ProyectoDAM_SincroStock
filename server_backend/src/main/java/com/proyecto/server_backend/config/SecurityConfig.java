@@ -49,11 +49,11 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/trabajadores/login").permitAll()
                 .requestMatchers("/public/**", "/error").permitAll()
                 .requestMatchers(
-                    "/api/trabajadores/**", 
-                    "/api/articulos/**",
-                    "/api/clientes/**"
+                    "/api/trabajadores/**"
                 ).hasRole("DIRECTOR")
-                .requestMatchers("/api/pedidos/**").hasAnyRole("DIRECTOR", "VENDEDOR")
+                .requestMatchers("/api/pedidos/**", 
+                        "/api/articulos/**",
+                        "/api/clientes/**").hasAnyRole("DIRECTOR", "VENDEDOR")
                 .anyRequest().authenticated()
             );
 
